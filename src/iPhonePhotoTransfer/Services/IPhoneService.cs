@@ -10,8 +10,8 @@ public sealed class DeviceSnapshot
     public string Name { get; set; } = "iPhone";
     public string Model { get; set; } = "";
     public string Firmware { get; set; } = "";
-    public ulong Total { get; set; }
-    public ulong Free { get; set; }
+    public long Total { get; set; }
+    public long Free { get; set; }
 }
 
 /// <summary>
@@ -124,7 +124,7 @@ public sealed class IPhoneService : IDisposable
         try
         {
             var drive = dev.GetDrives()?.FirstOrDefault();
-            if (drive != null) { s.Total = drive.TotalSize; s.Free = drive.AvailableFreeSpace; }
+            if (drive != null) { s.Total = (long)drive.TotalSize; s.Free = (long)drive.AvailableFreeSpace; }
         }
         catch (Exception ex) { Log.Error("Reading drive info", ex); }
         Info = s;
