@@ -1,0 +1,45 @@
+<Window x:Class="iPhonePhotoTransfer.Views.PreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Photo Preview" Width="980" Height="640" MinWidth="760" MinHeight="480"
+        Icon="pack://application:,,,/Assets/app.ico"
+        Background="{StaticResource Canvas}" WindowStartupLocation="CenterOwner"
+        FontFamily="Segoe UI Variable, Segoe UI" FontSize="13">
+    <Grid Margin="20">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="280"/>
+        </Grid.ColumnDefinitions>
+
+        <Border Background="#E3E8EF" CornerRadius="10" Margin="0,0,20,0">
+            <Grid>
+                <Image x:Name="Img" Stretch="Uniform" Margin="8"/>
+                <StackPanel x:Name="Loading" VerticalAlignment="Center" HorizontalAlignment="Center" Width="220">
+                    <ProgressBar x:Name="Bar" IsIndeterminate="True" Height="4" Foreground="{StaticResource Accent}" Background="#CBD3DF" BorderThickness="0"/>
+                    <TextBlock x:Name="Hint" Text="Loading preview..." TextAlignment="Center" Margin="0,10,0,0" Foreground="{StaticResource Muted}" TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Column="1">
+            <TextBlock x:Name="NameText" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap" Margin="0,0,0,14"/>
+            <TextBlock Text="Date Taken" Foreground="{StaticResource Muted}" FontSize="12"/>
+            <TextBlock x:Name="DateText" Margin="0,0,0,10"/>
+            <TextBlock Text="Location" Foreground="{StaticResource Muted}" FontSize="12"/>
+            <TextBlock x:Name="LocText" Text="-" Margin="0,0,0,10" TextWrapping="Wrap"/>
+            <TextBlock Text="Dimensions" Foreground="{StaticResource Muted}" FontSize="12"/>
+            <TextBlock x:Name="DimText" Text="-" Margin="0,0,0,10"/>
+            <TextBlock Text="Size" Foreground="{StaticResource Muted}" FontSize="12"/>
+            <TextBlock x:Name="SizeText" Margin="0,0,0,10"/>
+            <TextBlock Text="Format" Foreground="{StaticResource Muted}" FontSize="12"/>
+            <TextBlock x:Name="FormatText" Margin="0,0,0,10"/>
+            <TextBlock Text="iCloud Item" Foreground="{StaticResource Muted}" FontSize="12"/>
+            <TextBlock x:Name="CloudText" Margin="0,0,0,20"/>
+
+            <Button Style="{StaticResource Primary}" Content="Download" Click="Download_Click" Margin="0,0,0,8"/>
+            <Button Content="Copy to Folder..." Click="Copy_Click" Margin="0,0,0,8"/>
+            <Button Content="Export as JPG" Click="Export_Click" Margin="0,0,0,8"/>
+            <Button x:Name="DeleteBtn" Content="Delete from iPhone" Foreground="{StaticResource Danger}" Click="Delete_Click"/>
+        </StackPanel>
+    </Grid>
+</Window>
