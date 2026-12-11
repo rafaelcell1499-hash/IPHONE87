@@ -23,7 +23,7 @@ public static class ICloudFolderService
     }
 
     private static bool IsPlaceholder(FileAttributes a) =>
-        a.HasFlag(FileAttributes.Offline) || a.HasFlag(FileAttributes.RecallOnDataAccess) || a.HasFlag(FileAttributes.RecallOnOpen);
+    (a & (FileAttributes.Offline | (FileAttributes)0x00400000 | (FileAttributes)0x00040000)) != 0;
 
     public static List<MediaItem> Scan(string root)
     {
